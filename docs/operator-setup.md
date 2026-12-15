@@ -20,7 +20,7 @@ The bridge connects to the public server at `wss://hack.chat/chat-ws`. If you ru
 - A **channel name** and a **nickname**, from step 1.
 - A running **HiveMind hub** (`hivemind-core`) you can reach.
 - **Network egress** to `wss://hack.chat`, or your self-hosted hack.chat server.
-- Python 3.10+. Deps: `hivemind-bus-client`, `ovos-bus-client`, `ovos-utils`, `websocket-client`, `click`.
+- Python 3.11+. Deps: `hivemind-bus-client`, `ovos-bus-client`, `ovos-utils`, `websocket-client`, `click`.
 
 ## 3. Register the bridge on the hub
 
