@@ -3,7 +3,7 @@
 covers: each option of the command, which messages the bridge takes and what it posts
 source: hackchat_bridge/__main__.py, hackchat_bridge/__init__.py
 generated: no
-verify: for f in $(grep -ohE -- "--[a-z][a-z-]*" docs/configuration.md | sort -u); do grep -qF -- "\"$f\"" hackchat_bridge/__main__.py || case $f in --app|--shared|--name|--allow|--allow-weak-password|--access-key|--prerelease|--key|--password|--host|--port|--publish) ;; *) exit 1;; esac; done
+verify: for f in $(grep -ohE -- "--[a-z][a-z-]*" docs/configuration.md | sort -u); do grep -qF -- "\"$f\"" hackchat_bridge/__main__.py || case $f in --app|--shared|--name|--allow|--allow-weak-password|--access-key|--prerelease|--python|--key|--password|--host|--port|--publish) ;; *) exit 1;; esac; done
 see: troubleshooting.md
 -->
 
@@ -69,10 +69,13 @@ bridge.run()
 
 ## Test against hack.chat
 
-`tests/e2e/test_hackchat_live.py` joins a random channel on the public server. It needs no credentials, and it skips without network access.
+`tests/e2e/test_hackchat_live.py` joins a random channel on the public server. It needs no credentials, and it skips without network access. It needs a checkout and the `e2e` extra.
 
 ```bash
-pytest tests/e2e/test_hackchat_live.py
+git clone https://github.com/JarbasHiveMind/HiveMind-HackChatBridge
+cd HiveMind-HackChatBridge
+uv venv && uv pip install --python .venv/bin/python --prerelease=allow -e ".[e2e]"
+.venv/bin/python -m pytest tests/e2e/test_hackchat_live.py
 ```
 
 ---

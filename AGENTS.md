@@ -25,6 +25,7 @@ uv venv && uv pip install --python .venv/bin/python --prerelease=allow -e ".[tes
 - `__init__` connects the client that it builds. A caller that gives `bus` owns that connection.
 - `connect()` passes `handshake_max_retries`. Without a limit, a bad server blocks the call with no end.
 - `run()` starts the hack.chat thread and sleeps. Do not call `run_forever()` on the bus: the client has its own reconnect thread.
+- The hack.chat thread and the bus thread run at the same time. Do not share mutable state, such as `online_users`, between them without a lock.
 - The identity uses the application name `hackchat-bridge`.
 - The server controls which message types the client can send. The bridge sends only `recognizer_loop:utterance`.
 - Post the server answer with only the `@user , ` prefix.
