@@ -27,7 +27,9 @@ The bridge acts only on the chat, join, leave and user list messages of hack.cha
 
 ```bash
 OVOS_DEFAULT_LOG_LEVEL=DEBUG hivemind-hackchat-bridge \
-  --channel your_channel --host ws://192.168.1.100
+  --channel your_channel \
+  --access-key "<access key>" --password "<password>" \
+  --host ws://192.168.1.100
 ```
 
 Then select a different nickname or channel.

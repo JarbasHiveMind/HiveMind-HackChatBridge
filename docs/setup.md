@@ -85,5 +85,7 @@ Then start the bridge without `--access-key` and `--password`:
 hivemind-hackchat-bridge --channel your_channel --host ws://192.168.1.100
 ```
 
+If the bridge connected before with the shared `~/.config/hivemind/_identity.json`, its own identity file gives it another key, and the server refuses it. See [The server refuses the client key](troubleshooting.md#the-server-refuses-the-client-key).
+
 ---
 [← Channel and nickname](account.md) · [Home](index.md) · [Configuration →](configuration.md)
