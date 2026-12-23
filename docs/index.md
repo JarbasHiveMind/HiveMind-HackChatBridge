@@ -11,28 +11,23 @@ With this bridge, the users of a hack.chat channel talk to a HiveMind server.
 
 The bridge takes each message of the channel, with or without the name of the bot.
 
+```mermaid
+flowchart LR
+    U[hack.chat channel] <--> B[hivemind-hackchat-bridge] <--> S[hivemind-core] <--> A[agent]
+```
+
 ## Quickstart
+
+The quickstart needs a `hivemind-core` server that runs with an agent. [Server setup](setup.md) starts one.
 
 ```bash
 uv pip install --prerelease=allow HiveMind-HackChatBridge
 ```
 
-On the server, add a client for the bridge. The command makes the access key and the password:
+On the server, add a client for the bridge. The command makes the access key and the password, and prints them with the node ID:
 
 ```bash
 hivemind-core add-client --name hackchat-bridge --allow recognizer_loop:utterance
-```
-
-```text
-Database backend: SQLiteDB
-Credentials added to database!
-
-Node ID: 3
-Admin Privileges: False
-Friendly Name: hackchat-bridge
-Access Key: 81bbf382fbfef2ae515c6030e8382845
-Password: 8f910f7ba6f4268bda9ae11d85eba49a
-Allowed Message Types: recognizer_loop:utterance
 ```
 
 On the bridge machine, start the bridge:

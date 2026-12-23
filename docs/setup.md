@@ -1,6 +1,6 @@
 # Server setup
 <!-- agent-hint
-covers: the steps from a new server to the first reply in the channel
+covers: the steps from an empty server to the first reply in the channel
 source: hackchat_bridge/__main__.py, hackchat_bridge/__init__.py
 generated: no
 verify: for f in $(grep -ohE -- "--[a-z][a-z-]*" docs/setup.md | sort -u); do grep -qF -- "\"$f\"" hackchat_bridge/__main__.py || case $f in --app|--shared|--name|--allow|--allow-weak-password|--access-key|--prerelease|--key|--password|--host|--port|--publish) ;; *) exit 1;; esac; done
@@ -11,22 +11,12 @@ This page takes you from a server with no clients to a reply in a hack.chat chan
 
 ## Example
 
-On the server, add a client for the bridge. The command makes the access key and the password:
+This example needs a server that runs. The steps below start one.
+
+On the server, add a client for the bridge. The command makes the access key and the password, and prints them with the node ID:
 
 ```bash
 hivemind-core add-client --name hackchat-bridge --allow recognizer_loop:utterance
-```
-
-```text
-Database backend: SQLiteDB
-Credentials added to database!
-
-Node ID: 3
-Admin Privileges: False
-Friendly Name: hackchat-bridge
-Access Key: 81bbf382fbfef2ae515c6030e8382845
-Password: 8f910f7ba6f4268bda9ae11d85eba49a
-Allowed Message Types: recognizer_loop:utterance
 ```
 
 On the bridge machine, start the bridge:
@@ -40,12 +30,16 @@ hivemind-hackchat-bridge \
 
 ## Steps
 
-1. Install [hivemind-core](https://github.com/JarbasHiveMind/HiveMind-core) on the server, then start it. Its documentation tells you how to select the agent that answers.
+1. Install [hivemind-core](https://github.com/JarbasHiveMind/HiveMind-core) on the server, then start it. It needs Python 3.11 or later.
 
    ```bash
    uv pip install --prerelease=allow hivemind-core
    hivemind-core listen
    ```
+
+   The server needs an agent that answers. The default agent is OVOS: the server connects to an OVOS message bus at `127.0.0.1:8181`. Run `ovos-messagebus` and `ovos-core` on the server machine, or configure a different agent. Without an agent, the channel gets no answer.
+
+   `hivemind-core listen` stays in the foreground. Use a second terminal for the next commands.
 
 2. Add the client with `add-client`, as in the example. A client can send only the message types that the server allows. The bridge sends one type, `recognizer_loop:utterance`.
 
@@ -78,11 +72,17 @@ hivemind-hackchat-bridge \
 
 6. Open `https://hack.chat/?your_channel`, and write a message.
 
-To keep the key and the password off the command line, store them one time. Then start the bridge without `--access-key` and `--password`:
+To give the key and the password one time only, store them in the identity file of the bridge:
 
 ```bash
 hivemind-client --app hackchat-bridge set-identity \
   --key "<access key>" --password "<password>" --host ws://192.168.1.100
+```
+
+Then start the bridge without `--access-key` and `--password`:
+
+```bash
+hivemind-hackchat-bridge --channel your_channel --host ws://192.168.1.100
 ```
 
 ---

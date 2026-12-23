@@ -16,6 +16,8 @@ hack.chat has no accounts and no tokens. You select a channel name and a nicknam
 
 The bridge connects to `wss://hack.chat/chat-ws`. It has no option for a different hack.chat server.
 
+The bridge shows no error when hack.chat refuses the join. See [Troubleshooting](troubleshooting.md#the-bot-does-not-appear-in-the-channel).
+
 ## Test the channel without a HiveMind server
 
 ```python

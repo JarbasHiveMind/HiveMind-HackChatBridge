@@ -9,7 +9,7 @@
 | `hackchat_bridge/__init__.py` | `JarbasHackChatBridge`: connection and message flow |
 | `hackchat_bridge/__main__.py` | `hivemind-hackchat-bridge` command |
 | `hackchat_bridge/hackchat.py` | `HackChat`: websocket client of hack.chat |
-| `tests/` | Unit tests; `tests/e2e/` has a real `hivemind-core` test and a live hack.chat test |
+| `tests/` | Unit tests. `tests/e2e/` has a real `hivemind-core` test and a live hack.chat test |
 | `Dockerfile`, `wait-for-creds.sh` | Container image |
 | `docs/index.md` | Reading order of the user docs |
 
@@ -20,6 +20,10 @@ uv venv && uv pip install --python .venv/bin/python --prerelease=allow -e ".[tes
 .venv/bin/python -m pytest tests/ -q
 ```
 
+- CI runs `tests/ --ignore=tests/e2e` as the build tests. These tests need no network.
+- CI runs `tests/e2e/` as a separate workflow. `test_hackchat_live.py` skips without access to hack.chat.
+- `test_hivemind_e2e.py` is a strict `xfail` for [issue 48](https://github.com/JarbasHiveMind/HiveMind-HackChatBridge/issues/48). When that test passes, the run fails: remove the mark.
+
 ## Rules
 
 - `__init__` connects the client that it builds. A caller that gives `bus` owns that connection.
@@ -27,6 +31,7 @@ uv venv && uv pip install --python .venv/bin/python --prerelease=allow -e ".[tes
 - `run()` starts the hack.chat thread and sleeps. Do not call `run_forever()` on the bus: the client has its own reconnect thread.
 - The hack.chat thread and the bus thread run at the same time. Do not share mutable state, such as `online_users`, between them without a lock.
 - The identity uses the application name `hackchat-bridge`.
+- Each channel user has a session id of its own, `hackchat-<nickname>`.
 - The server controls which message types the client can send. The bridge sends only `recognizer_loop:utterance`.
 - Post the server answer with only the `@user , ` prefix.
 

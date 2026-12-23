@@ -18,7 +18,8 @@ hack.chat channel  <->  hivemind-hackchat-bridge  <->  hivemind-core
 ## Requirements
 
 - Python 3.10 or later.
-- A `hivemind-core` server that the bridge can reach.
+- A `hivemind-core` server that the bridge can reach. Install a prerelease of it: `uv pip install --prerelease=allow hivemind-core`.
+- An agent behind the server. The default agent is OVOS. Without an agent, the channel gets no answer. See [Server setup](docs/setup.md).
 - Network access to `wss://hack.chat`. hack.chat needs no account. See [Channel and nickname](docs/account.md).
 
 ## Install
@@ -29,22 +30,10 @@ uv pip install --prerelease=allow HiveMind-HackChatBridge
 
 ## Quickstart
 
-On the server, add a client for the bridge. The command makes the access key and the password:
+On the server, add a client for the bridge. The command makes the access key and the password, and prints them with the node ID:
 
 ```bash
 hivemind-core add-client --name hackchat-bridge --allow recognizer_loop:utterance
-```
-
-```text
-Database backend: SQLiteDB
-Credentials added to database!
-
-Node ID: 3
-Admin Privileges: False
-Friendly Name: hackchat-bridge
-Access Key: 81bbf382fbfef2ae515c6030e8382845
-Password: 8f910f7ba6f4268bda9ae11d85eba49a
-Allowed Message Types: recognizer_loop:utterance
 ```
 
 On the bridge machine, start the bridge:
@@ -67,6 +56,7 @@ Then open `https://hack.chat/?your_channel`, and write `what time is it?`.
 | [Server setup](docs/setup.md) | The full path from the server to the first reply |
 | [Configuration](docs/configuration.md) | Options, identity file, message flow |
 | [Troubleshooting](docs/troubleshooting.md) | Errors and their repair |
+| [HackChat in the HiveMind community docs](https://jarbashivemind.github.io/HiveMind-community-docs/integrations/hackchat/) | The bridge as one part of a HiveMind network |
 
 ## License
 
