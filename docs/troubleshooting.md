@@ -36,7 +36,7 @@ Then select a different nickname or channel.
 
 ## The bot stops answering
 
-A lost connection to hack.chat stops the listener, and the process continues to run ([issue 50](https://github.com/JarbasHiveMind/HiveMind-HackChatBridge/issues/50)). Stop the bridge and start it again.
+Two events stop the listener, and the process continues to run. One is a lost connection to hack.chat ([issue 50](https://github.com/JarbasHiveMind/HiveMind-HackChatBridge/issues/50)). The other is a channel message that arrives while the connection to `hivemind-core` is down. Stop the bridge and start it again.
 
 ## `NodeIdentity not set`
 
@@ -48,6 +48,7 @@ The bridge has no access key or password. Give `--access-key` and `--password`, 
 - The server must have an agent that answers with `speak`. For the default OVOS agent, make sure that `ovos-messagebus` and `ovos-core` run.
 - An OVOS server sends no spoken reply when no skill matches, unless a fallback skill speaks.
 - The bot and the user must be in the same channel.
+- For `client Noise static key contradicts the pinned key` in the log, see [The server refuses the client key](#the-server-refuses-the-client-key).
 
 ## `Invalid Node ID!` from `allow-msg`
 
@@ -55,7 +56,11 @@ The bridge has no access key or password. Give `--access-key` and `--password`, 
 
 ## The server refuses the client key
 
-The server records the key of a client on the first connection. The bridge shows a refusal that contains `client Noise static key contradicts the pinned key`. A client that lost its key file makes another key. A container that you create again without the `/config` volume is such a client. Remove the recorded key on the server, then start the bridge again. `hivemind-core list-clients` shows the node ID of the client:
+The log of the bridge contains `client Noise static key contradicts the pinned key`. The server records the key of a client on the first connection. A client that lost its key file makes another key. A container that you create again without the `/config` volume is such a client.
+
+When the key is different, the server closes the connection. The log entry is a warning, and the bridge connects again and again. The bot can join the channel, but it does not answer. After several failed connections in a short time, the server can refuse the access key with `too many failed handshakes`. The bridge then stops its connection attempts, and the process continues to run.
+
+Remove the recorded key on the server. Then stop the bridge, wait 60 seconds and start it again. `hivemind-core list-clients` shows the node ID of the client:
 
 ```bash
 hivemind-core reset-noise-pin "<node id>"

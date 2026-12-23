@@ -45,7 +45,7 @@ hivemind-hackchat-bridge \
   --host ws://192.168.1.100
 ```
 
-Then open `https://hack.chat/?your_channel`, and write `what time is it?`.
+Then open `https://hack.chat/?your_channel`, and write a sentence that your agent can answer. With OVOS, `what time is it?` needs the date and time skill.
 
 ## Documentation
 

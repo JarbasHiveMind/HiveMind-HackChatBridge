@@ -37,7 +37,7 @@ hivemind-hackchat-bridge \
    hivemind-core listen
    ```
 
-   The server needs an agent that answers. The default agent is OVOS: the server connects to an OVOS message bus at `127.0.0.1:8181`. Run `ovos-messagebus` and `ovos-core` on the server machine, or configure a different agent. Without an agent, the channel gets no answer.
+   The server needs an agent that answers. The default agent is OVOS: the server connects to an OVOS message bus at `127.0.0.1:8181`. Run `ovos-messagebus` and `ovos-core` on the server machine, or configure a different agent. OVOS answers a sentence only when an installed skill handles it. The `plugins` and `skills-essential` extras of `ovos-core` install the intent plugins and a set of skills, with the date and time skill. Without an agent, the channel gets no answer.
 
    `hivemind-core listen` stays in the foreground. Use a second terminal for the next commands.
 
@@ -70,7 +70,7 @@ hivemind-hackchat-bridge \
 
    Give `--host` and `--port` on each start. The bridge does not read them from the identity file. The default host is `ws://127.0.0.1`.
 
-6. Open `https://hack.chat/?your_channel`, and write a message.
+6. Open `https://hack.chat/?your_channel`, and write a sentence that your agent can answer.
 
 To give the key and the password one time only, store them in the identity file of the bridge:
 
